@@ -1,0 +1,98 @@
+:root { --sidebar: 280px; --header: 56px; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; }
+
+/* Header */
+header{
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--header);
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid #e6e6e6;
+  background: #fff;
+  z-index: 10;
+}
+header .spacer { flex: 1; }
+button{
+  border: 1px solid #ddd; background: #fff;
+  padding: 8px 10px; border-radius: 10px;
+  cursor: pointer;
+}
+
+/* FixSide */
+aside.fixside{
+  position: fixed;
+  top: var(--header);
+  left: 0;
+  width: var(--sidebar);
+  height: calc(100vh - var(--header));
+  overflow: auto;
+  border-right: 1px solid #e6e6e6;
+  background: #fafafa;
+  padding: 12px;
+  transition: transform .2s, width .2s;
+}
+
+/* SideNav */
+nav.sidenav { display: grid; gap: 6px; }
+.item, .group-title{
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: #111; text-decoration: none;
+}
+.item:hover, .group-title:hover { background: rgba(0,0,0,.06); }
+.item.active { background: rgba(0,0,0,.10); font-weight: 600; }
+
+.icon{
+  width: 28px; height: 28px;
+  display: inline-grid; place-items: center;
+  border: 1px solid #ddd; border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  flex: 0 0 28px;
+}
+
+.sub { margin-left: 10px; padding-left: 10px; border-left: 2px solid #eaeaea; display: grid; gap: 6px; }
+.sub[hidden] { display: none; }
+
+/* Main */
+main{
+  padding-top: calc(var(--header) + 16px);
+  margin-left: var(--sidebar);
+  padding-left: 16px;
+  padding-right: 16px;
+  max-width: 980px;
+}
+section{
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 16px 0;
+  background: #fff;
+}
+.muted { color: #555; }
+
+/* Collapsed mode */
+body.collapsed aside.fixside { width: 72px; padding: 12px 8px; }
+body.collapsed main { margin-left: 72px; }
+body.collapsed .label { display: none; }
+body.collapsed .sub { display: none; }
+
+/* Mobile drawer */
+@media (max-width: 900px){
+  aside.fixside { transform: translateX(-105%); }
+  body.drawer-open aside.fixside { transform: translateX(0); }
+  main { margin-left: 0; }
+  body.collapsed main { margin-left: 0; } /* colapso não importa no mobile */
+
+  .backdrop{
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.35);
+    display: none;
+    z-index: 9;
+  }
+  body.drawer-open .backdrop{ display: block; }
+}

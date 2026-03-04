@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo FixSide + SideNav</title>
+  <style>
+    :root { --sidebar: 280px; --header: 56px; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, Arial, sans-serif; }
+
+    /* Header */
+    header{
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--header);
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 14px;
+      border-bottom: 1px solid #e6e6e6;
+      background: #fff;
+      z-index: 10;
+    }
+    header .spacer { flex: 1; }
+    button{
+      border: 1px solid #ddd; background: #fff;
+      padding: 8px 10px; border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* FixSide */
+    aside.fixside{
+      position: fixed;
+      top: var(--header);
+      left: 0;
+      width: var(--sidebar);
+      height: calc(100vh - var(--header));
+      overflow: auto;
+      border-right: 1px solid #e6e6e6;
+      background: #fafafa;
+      padding: 12px;
+      transition: transform .2s, width .2s;
+    }
+
+    /* SideNav */
+    nav.sidenav { display: grid; gap: 6px; }
+    .item, .group-title{
+      display: flex; align-items: center; gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: #111; text-decoration: none;
+    }
+    .item:hover, .group-title:hover { background: rgba(0,0,0,.06); }
+    .item.active { background: rgba(0,0,0,.10); font-weight: 600; }
+
+    .icon{
+      width: 28px; height: 28px;
+      display: inline-grid; place-items: center;
+      border: 1px solid #ddd; border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      flex: 0 0 28px;
+    }
+
+    .sub { margin-left: 10px; padding-left: 10px; border-left: 2px solid #eaeaea; display: grid; gap: 6px; }
+    .sub[hidden] { display: none; }
+
+    /* Main */
+    main{
+      padding-top: calc(var(--header) + 16px);
+      margin-left: var(--sidebar);
+      padding-left: 16px;
+      padding-right: 16px;
+      max-width: 980px;
+    }
+    section{
+      border: 1px solid #eee;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0;
+      background: #fff;
+    }
+    .muted { color: #555; }
+
+    /* Collapsed mode */
+    body.collapsed aside.fixside { width: 72px; padding: 12px 8px; }
+    body.collapsed main { margin-left: 72px; }
+    body.collapsed .label { display: none; }
+    body.collapsed .sub { display: none; }
+
+    /* Mobile drawer */
+    @media (max-width: 900px){
+      aside.fixside { transform: translateX(-105%); }
+      body.drawer-open aside.fixside { transform: translateX(0); }
+      main { margin-left: 0; }
+      body.collapsed main { margin-left: 0; } /* colapso não importa no mobile */
+      .backdrop{
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,.35);
+        display: none;
+        z-index: 9;
+      }
+      body.drawer-open .backdrop{ display: block; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <button id="menuBtn" aria-label="Abrir menu">☰</button>
+    <strong>Demo FixSide + SideNav</strong>
+    <span class="spacer"></span>
+    <button id="collapseBtn" title="Colapsar/Expandir">⇔</button>
+  </header>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <aside class="fixside" id="side">
+    <nav class="sidenav" aria-label="Navegação principal">
+      <a class="item active" href="#inicio" aria-current="page">
+        <span class="icon" title="Início">🏠</span>
+        <span class="label">Início</span>
+      </a>
+
+      <a class="item" href="#tarefas">
+        <span class="icon" title="Tarefas">✅</span>
+        <span class="label">Tarefas</span>
+      </a>
+
+      <button class="group-title" id="groupBtn" aria-expanded="true" aria-controls="groupArea">
+        <span class="icon" title="Operação">🧭</span>
+        <span class="label">Operação</span>
+        <span class="spacer"></span>
+        <span class="label" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sub" id="groupArea">
+        <a class="item" href="#agenda">
+          <span class="icon" title="Agenda">🗓️</span>
+          <span class="label">Agenda</span>
+        </a>
+        <a class="item" href="#solicitacoes">
+          <span class="icon" title="Solicitações">📩</span>
+          <span class="label">Solicitações</span>
+        </a>
+      </div>
+
+      <a class="item" href="#relatorios">
+        <span class="icon" title="Relatórios">📊</span>
+        <span class="label">Relatórios</span>
+      </a>
+
+      <a class="item" href="#config">
+        <span class="icon" title="Configurações">⚙️</span>
+        <span class="label">Configurações</span>
+      </a>
+    </nav>
+
+    <p class="muted" style="margin-top:14px; font-size:12px;">
+      Dicas: clique em “⇔” para colapsar. No mobile, use “☰”.
+    </p>
+  </aside>
+
+  <main id="main">
+    <section id="inicio">
+      <h2>Início</h2>
+      <p class="muted">Exemplo de conteúdo para mostrar o menu fixo durante o scroll.</p>
+    </section>
+
+    <section id="tarefas">
+      <h2>Tarefas</h2>
+      <p class="muted">Troque de seção no menu para ver o estado ativo mudar.</p>
+    </section>
+
+    <section id="agenda">
+      <h2>Agenda</h2>
+      <p class="muted">Subitem dentro do grupo “Operação”.</p>
+    </section>
+
+    <section id="solicitacoes">
+      <h2>Solicitações</h2>
+      <p class="muted">Outro subitem do grupo “Operação”.</p>
+    </section>
+
+    <section id="relatorios">
+      <h2>Relatórios</h2>
+      <p class="muted">Exemplo de seção de relatório.</p>
+    </section>
+
+    <section id="config">
+      <h2>Configurações</h2>
+      <p class="muted">Área administrativa / preferências.</p>
+    </section>
+
+    <!-- conteúdo extra pra rolar -->
+    <section>
+      <h2>Conteúdo longo (para testar FixSide)</h2>
+      <p class="muted">Role a página: o menu permanece disponível (FixSide).</p>
+      <div style="height:900px; border-radius:12px; border:1px dashed #ddd; display:grid; place-items:center;">
+        Área grande para scroll
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const body = document.body;
+    const menuBtn = document.getElementById('menuBtn');
+    const collapseBtn = document.getElementById('collapseBtn');
+    const backdrop = document.getElementById('backdrop');
+    const groupBtn = document.getElementById('groupBtn');
+    const groupArea = document.getElementById('groupArea');
+
+    // Drawer (mobile)
+    function closeDrawer(){ body.classList.remove('drawer-open'); }
+    menuBtn.addEventListener('click', () => body.classList.toggle('drawer-open'));
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+    // Colapsar (desktop)
+    collapseBtn.addEventListener('click', () => body.classList.toggle('collapsed'));
+
+    // Expandir/fechar grupo
+    groupBtn.addEventListener('click', () => {
+      const expanded = groupBtn.getAttribute('aria-expanded') === 'true';
+      groupBtn.setAttribute('aria-expanded', String(!expanded));
+      groupArea.hidden = expanded;
+    });
+
+    // Estado ativo conforme hash
+    const links = Array.from(document.querySelectorAll('.sidenav a.item'));
+    function setActive(){
+      const hash = location.hash || '#inicio';
+      links.forEach(a => {
+        const isActive = a.getAttribute('href') === hash;
+        a.classList.toggle('active', isActive);
+        if (isActive) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      // fecha drawer após clicar no item (mobile)
+      closeDrawer();
+    }
+    window.addEventListener('hashchange', setActive);
+    setActive();
+  </script>
+</body>
+</html>
